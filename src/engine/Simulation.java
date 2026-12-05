@@ -1,29 +1,50 @@
 package engine;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Random;
 
 public class Simulation {
     private double clock;
-    private PriorityQueue<Event> eventQueue;
+    private PriorityQueue<Event> events;
     private List<Gate> gates;
     private List<ParkingZone> zones;
     private Random rng;
+    private StatisticsCollector stats;
 
-    public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng) {
+    public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, StatisticsCollector stats) {
         this.clock = 0.0;
-        this.eventQueue = new PriorityQueue<>();
+        this.events = new PriorityQueue<>();
         this.gates = gates;
         this.zones = zones;
-        this.rng = rng;
+        this.rng = new Random(seed);
+        this.stats = stats;
     }
 
     public void run() {
         
     }
 
-    public Event schedule( ) {
-       
+    public void schedule(Event event) {
+        events.offer(event);
     }
 
     public double now(){
+        return clock;
+    }
 
+    public Random getRNG() {
+        return rng;
+    }
+
+    public StatisticsCollector getStats() {
+        return stats;
+    }
+
+    public List<Gate> getGates() {
+        return gates;
+    }
+
+    public List<ParkingZone> getZones() {
+        return zones;
     }
 }

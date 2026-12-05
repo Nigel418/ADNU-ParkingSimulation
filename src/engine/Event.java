@@ -1,14 +1,20 @@
 package engine;
 
-public abstract class Event {
-    private double time;
+ public abstract class Event implements Comparable<Event> {
+    protected double time;
 
     public Event(double time) {
         this.time = time;
     }
 
-    public void process(Simulation simulation) {
-        
+    @Override
+    public int compareTo(Event other) {
+        return Double.compare(this.time, other.time);
     }
+
+    public abstract void process(Simulation simulation);
     
+    public double getTime() {
+        return time;
+    }
 }

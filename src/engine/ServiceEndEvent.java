@@ -1,9 +1,18 @@
-package engine;
+package engine; // handling lane queueing and inspection time
 
 public class ServiceEndEvent extends Event{
+    private Vehicle vehicle;
+    private Lane lane;
 
-    public ServiceEndTime(double time){
+    public ServiceEndEvent(double time, Vehicle vehicle, Lane lane){
         super(time);
+        this.vehicle = vehicle;
+        this.lane = lane;
+    }
+
+    @Override
+    public void process(Simulation simulation) {
+        // placeholder for strategies to handle service end events
     }
 
     

@@ -1,9 +1,15 @@
 package engine;
 
 public class PatienceExpiryEvent extends Event{
-
-    public PatienceExpiryTime(double time){
+    private Vehicle vehicle;
+    public PatienceExpiryEvent(double time, Vehicle vehicle){
         super(time);
+        this.vehicle = vehicle;
+    }
+
+    @Override
+    public void process(Simulation simulation) {
+        // placeholder for determining overflow and slot selection
     }
 
     
