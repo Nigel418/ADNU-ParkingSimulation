@@ -1,6 +1,6 @@
 package engine;
 
- public abstract class Event implements Comparable<Event> {
+public abstract class Event implements Comparable<Event> {
     protected double time;
 
     public Event(double time) {
