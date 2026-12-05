@@ -2,6 +2,8 @@ package engine;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Random;
+import model.Gate;
+import model.ParkingZone;
 
 public class Simulation {
     private double clock;

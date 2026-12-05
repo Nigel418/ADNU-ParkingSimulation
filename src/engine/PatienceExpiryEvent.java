@@ -1,4 +1,5 @@
 package engine;
+import model.Vehicle;
 
 public class PatienceExpiryEvent extends Event{
     private Vehicle vehicle;

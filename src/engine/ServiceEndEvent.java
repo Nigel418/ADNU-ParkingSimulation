@@ -1,4 +1,6 @@
-package engine; // handling lane queueing and inspection time
+package engine;
+import model.Vehicle;
+import model.Lane; // handling lane queueing and inspection time
 
 public class ServiceEndEvent extends Event{
     private Vehicle vehicle;
