@@ -1,4 +1,6 @@
 package engine;
+import model.Vehicle;
+import model.ParkingZone;
 
 public class DepartureEvent extends Event{
     private Vehicle vehicle;
