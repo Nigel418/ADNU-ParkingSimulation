@@ -10,6 +10,6 @@ public class StudentDriver extends Driver {
 
     @Override 
     public List<String> zoneOrder() {
-        return Arrays.asList("Coco Cafe", "Alingal Building");
+        return Arrays.asList("Coco Cafe", "Alingal Building (Front)");
     }
 }

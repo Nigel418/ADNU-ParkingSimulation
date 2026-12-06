@@ -4,6 +4,8 @@ import java.util.PriorityQueue;
 import java.util.Random;
 import model.Gate;
 import model.ParkingZone;
+import engine.strategy.EntryGateStrategy;
+import engine.strategy.ZoneSelectionStrategy;
 
 public class Simulation {
     private double clock;
@@ -12,7 +14,24 @@ public class Simulation {
     private List<ParkingZone> zones;
     private Random rng;
     private StatisticsCollector stats;
+    private EntryGateStrategy entryGateStrategy;
+    private ZoneSelectionStrategy zoneSelectionStrategy;
+    public void setEntryGateStrategy(EntryGateStrategy entryGateStrategy) {
+        this.entryGateStrategy = entryGateStrategy;
+    }
 
+    public EntryGateStrategy getEntryGateStrategy() {
+        return entryGateStrategy;
+    }
+
+    public void setZoneSelectionStrategy(ZoneSelectionStrategy strategy){
+        this.zoneSelectionStrategy = strategy;
+    }
+
+    public ZoneSelectionStrategy getZoneSelectionStrategy() {
+        return zoneSelectionStrategy;
+    }
+    
     public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, StatisticsCollector stats) {
         this.clock = 0.0;
         this.events = new PriorityQueue<>();

@@ -10,6 +10,6 @@ public class FacultyDriver extends Driver {
 
     @Override 
     public List<String> zoneOrder() {
-        return Arrays.asList("Alingal Building (Back)", "Alingal Building (Back)", "Alingal Building (Front)", "Belardo Building", "Tennis Court");
+        return Arrays.asList("Alingal Building (Back)", "Alingal Building (Front)", "Belardo Building", "Tennis Court");
     }
 }
