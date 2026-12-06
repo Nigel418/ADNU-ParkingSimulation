@@ -23,7 +23,17 @@ public class StatisticsCollector {
     };
 
     public void record(Event event) {
-        //placeholder for event purposes
+        double eventTime = event.getTime();
+
+        if (event instanceof ArrivalEvent) {
+            //placeholder
+        } else if (event instanceof ServiceEndEvent) {
+            //placeholder
+        } else if (event instanceof PatienceExpiryEvent) {
+            //placeholder
+        } else if (event instanceof DepartureEvent) {
+            //placeholder
+        }
     }
 
     //setters
