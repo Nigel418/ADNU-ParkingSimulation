@@ -9,7 +9,6 @@ import model.Motorcycle;
 import model.Car;
 import model.StudentDriver;
 import engine.strategy.EntryGateStrategy;
-import engine.strategy.WeightedSplitStrategy;
 import model.Driver;
 
 import java.util.Random;
