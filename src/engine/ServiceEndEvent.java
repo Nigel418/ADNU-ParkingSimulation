@@ -1,6 +1,10 @@
 package engine;
 import model.Vehicle;
+import model.Direction;
 import model.Lane; // handling lane queueing and inspection time
+import model.ParkingZone;
+import engine.strategy.StandardZoneSelectionStrategy;
+import engine.strategy.ZoneSelectionStrategy;
 
 public class ServiceEndEvent extends Event{
     private Vehicle vehicle;
@@ -14,8 +18,39 @@ public class ServiceEndEvent extends Event{
 
     @Override
     public void process(Simulation simulation) {
-        // placeholder for strategies to handle service end events
+        double currentTime = simulation.now();
+
+        //Handles entry and exit
+        if(lane.getDirection() == Direction.ENTRY) {
+            //zone selection strategy
+            ZoneSelectionStrategy zoneStrategy = new StandardZoneSelectionStrategy();
+            ParkingZone selectedZone = zoneStrategy.selectZone(vehicle.getDriver(), vehicle, simulation.getZones());
+
+            if (selectedZone != null && selectedZone.hasFreeSlot()) {
+                //found spot with free spot
+                selectedZone.park();
+                //rest is later
+            }
+
+        } else if (lane.getDirection() == Direction.EXIT) {
+            //todo later
+        }
+
+        // updates busy status and polls the next vehicle
+        Vehicle nextVehicle = lane.endService();
+
+        if(nextVehicle != null) {
+            double serviceDuration = nextVehicle.inspectionTime();
+            double nextServiceEndTime = currentTime + serviceDuration;
+            simulation.schedule(new ServiceEndEvent(nextServiceEndTime, nextVehicle, lane));
+        }
     }
 
-    
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public Lane getLane() {
+        return lane;
+    }
 }
