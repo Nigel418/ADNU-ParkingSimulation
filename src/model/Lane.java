@@ -24,6 +24,10 @@ public class Lane {
         queue.offer(vehicle); //adds vehicle in queue
     }
 
+    public void setBusy(boolean busy) {
+        this.busy = busy;
+    }
+
     public synchronized void startService() {
         if(!busy && !queue.isEmpty()) {
             busy = true;

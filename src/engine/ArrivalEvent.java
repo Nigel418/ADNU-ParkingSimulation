@@ -1,46 +1,90 @@
 package engine;
 import model.Vehicle;
 import model.Gate;
+import model.GuestDriver;
 import model.Direction;
+import model.FacultyDriver;
 import model.Lane;
+import model.Motorcycle;
+import model.Car;
+import model.StudentDriver;
 import engine.strategy.EntryGateStrategy;
+import engine.strategy.WeightedSplitStrategy;
+import model.Driver;
+
+import java.util.Random;
 
 public class ArrivalEvent extends Event{
-    private Vehicle vehicle;
+    private int vehicleIdCounter = 1;
     
-    public ArrivalEvent(double time, Vehicle vehicle){
+    public ArrivalEvent(double time){
         super(time);
-        this.vehicle = vehicle;
     }
 
     @Override
     public void process(Simulation simulation) {
-        EntryGateStrategy entryGateStrategy = simulation.getEntryGateStrategy();
-        
-       if (entryGateStrategy == null){
-        throw new IllegalStateException("EntryGateStrategy is not set in the Simulation.");
-       }
-       Gate selectedGate = entryGateStrategy.chooseGate(vehicle);
 
-         if (selectedGate == null || selectedGate.canEnter() == false) {
-            throw new IllegalStateException("No available gate for vehicle to enter.");
-         }
+        double currentTime = simulation.now();
 
-         Lane entryLane = selectedGate.getLane(Direction.ENTRY);
-         
-         if (entryLane == null) {
-            throw new IllegalStateException("Selected gate does not have an entry lane.");
-         }
+        //check if it is still peak window 8:00 - 9:00 am
+        //We will measure in seconds because inspection times use seconds as their unit
+        double peakWindowEnd = 3600.0;
+        if (currentTime >= peakWindowEnd) {
+            return; //stop generation of cars
+        }
 
-         entryLane.enqueue(vehicle);
+        //Utilizing Poisson Process Formula for arrivals
+        double arrivalRate = 2.0;
+        Random rng = simulation.getRNG();
+        double interArrivalTime = -Math.log(1.0 - rng.nextDouble()) / arrivalRate;
+        //adds to the time in the simulation assuming not over 3600
+        double nextArrivalTime = currentTime + interArrivalTime;  
 
-         if (!entryLane.isBusy()) {
-            entryLane.startService();
+        if(nextArrivalTime <= peakWindowEnd) {
+            simulation.schedule(new ArrivalEvent(nextArrivalTime));
+        }
 
-            double completionTime = simulation.now() + vehicle.inspectionTime();
-            simulation.schedule(
-                new ServiceEndEvent(completionTime, vehicle, entryLane)
-            );
-         }
+        //creating vehicle and its chosen gate
+        Vehicle vehicle = generateRandomVehicle(rng, currentTime);
+
+        EntryGateStrategy gateStrategy = simulation.getEntryGateStrategy();
+        Gate chosenGate = gateStrategy.chooseGate(vehicle);
+
+        Lane entryLane = chosenGate.getLane(Direction.ENTRY);
+
+        // Route to entry lane
+        if(!entryLane.isBusy()) {
+            entryLane.setBusy(true);
+            double serviceDuration = vehicle.inspectionTime();
+            double serviceEndTime = currentTime + serviceDuration;
+            simulation.schedule(new ServiceEndEvent(serviceEndTime, vehicle, entryLane));
+        } else {
+            entryLane.enqueue(vehicle);
+        }
+
+    }   
+
+    //Motorcycles to vehicle ratio is 2:1
+    private Vehicle generateRandomVehicle(Random rng, double currentTime) {
+        boolean isMotorcycle = rng.nextDouble() < (2.0 / 3.0);
+        Driver driver = generateRandomDriver(rng);
+        if (isMotorcycle) {
+            return new Motorcycle(vehicleIdCounter++, currentTime, driver);
+        } else {
+            return new Car(vehicleIdCounter++, currentTime, driver);
+        }
+    }
+
+    //generate drivertype
+    private Driver generateRandomDriver(Random rng) {
+        double roll = rng.nextDouble();
+        if(roll < 0.6) {
+            return new StudentDriver();
+        } else if (roll < 0.9) {
+            return new FacultyDriver();
+        } else {
+            return new GuestDriver();
+        }
     }
 }
+
