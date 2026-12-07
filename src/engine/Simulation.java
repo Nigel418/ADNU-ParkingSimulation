@@ -41,8 +41,18 @@ public class Simulation {
         this.stats = stats;
     }
 
-    public void run() {
+    public void run(double simulationDuration) {
         
+        //ArrivalEvent starts at 0.0
+        while(!events.isEmpty()) {
+            Event currentEvent = events.poll();
+
+        //advance simulation clock to current events
+            clock = currentEvent.getTime();
+
+            currentEvent.process(this); // 'this' calls upon itself
+        }
+
     }
 
     public void schedule(Event event) {
