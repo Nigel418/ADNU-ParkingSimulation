@@ -26,12 +26,15 @@ public class DefaultZoneSelectionStrategy implements ZoneSelectionStrategy {
         this.zones = zones;
     }
     @Override 
-    public ParkingZone selectZone(Driver driver, Vehicle vehicle){
-        for  (ParkingZone zone : zones) {
-            if(zone.canPark(driver, vehicle) && zone.hasFreeSlot()) {
-                return zone;
+    public ParkingZone selectZone(Driver driver, Vehicle vehicle, List<ParkingZone> allZones) {
+        for(String preferredZoneName : driver.zoneOrder()) {
+            for  (ParkingZone zone : zones) {
+                if(zone.getName().equals(preferredZoneName) && zone.canPark(driver, vehicle) && zone.hasFreeSlot()) {
+                    return zone;
+                }
             }
         }
+            
         return null; //if there is no slot available
     }
 }
