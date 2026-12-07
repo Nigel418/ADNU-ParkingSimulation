@@ -3,10 +3,6 @@ package engine.strategy;
 import java.util.List;
 
 import model.Driver;
-import model.FacultyDriver;
-import model.Motorcycle;
-import model.MotorcycleZone;
-import model.GeneralZone;
 import model.ParkingZone;
 import model.Vehicle;
 
