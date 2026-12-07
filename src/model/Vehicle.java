@@ -4,6 +4,7 @@ public abstract class Vehicle {
     protected int id;
     protected double arrivalTime;
     public Driver driver;
+    protected boolean parked;
 
     public Vehicle(int id, double arrivalTime, Driver driver) {
         this.id = id;
@@ -23,6 +24,14 @@ public abstract class Vehicle {
 
     public Driver getDriver() {
         return driver;
+    }
+
+    public boolean isParked() {
+        return parked;
+    }
+
+    public void setParked(boolean parked) {
+        this.parked = parked;
     }
 
     //hollow

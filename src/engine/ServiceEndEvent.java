@@ -33,7 +33,7 @@ public class ServiceEndEvent extends Event{
             }
 
         } else if (lane.getDirection() == Direction.EXIT) {
-            //todo later
+            //TODO LATER
         }
 
         // updates busy status and polls the next vehicle

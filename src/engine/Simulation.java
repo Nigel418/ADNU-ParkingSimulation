@@ -18,23 +18,6 @@ public class Simulation {
     private EntryGateStrategy entryGateStrategy;
     private ExitGateStrategy exitGateStrategy;
     private ZoneSelectionStrategy zoneSelectionStrategy;
-
-
-    public void setEntryGateStrategy(EntryGateStrategy entryGateStrategy) {
-        this.entryGateStrategy = entryGateStrategy;
-    }
-
-    public void setExitGateStrategy(ExitGateStrategy exitGateStrategy) {
-        this.exitGateStrategy = exitGateStrategy;
-    }
-
-    public void setZoneSelectionStrategy(ZoneSelectionStrategy strategy){
-        this.zoneSelectionStrategy = strategy;
-    }
-
-    public ZoneSelectionStrategy getZoneSelectionStrategy() {
-        return zoneSelectionStrategy;
-    }
     
     public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, StatisticsCollector stats) {
         this.clock = 0.0;
@@ -58,6 +41,25 @@ public class Simulation {
         }
 
     }
+
+    //TO ADD WAITING POOL FCFS
+
+    public void setEntryGateStrategy(EntryGateStrategy entryGateStrategy) {
+        this.entryGateStrategy = entryGateStrategy;
+    }
+
+    public void setExitGateStrategy(ExitGateStrategy exitGateStrategy) {
+        this.exitGateStrategy = exitGateStrategy;
+    }
+
+    public void setZoneSelectionStrategy(ZoneSelectionStrategy strategy){
+        this.zoneSelectionStrategy = strategy;
+    }
+
+    public ZoneSelectionStrategy getZoneSelectionStrategy() {
+        return zoneSelectionStrategy;
+    }
+
 
     public void schedule(Event event) {
         events.offer(event);

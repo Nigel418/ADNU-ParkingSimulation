@@ -10,7 +10,17 @@ public class PatienceExpiryEvent extends Event{
 
     @Override
     public void process(Simulation simulation) {
-        // placeholder for determining overflow and slot selection
+        if(vehicle.isParked()) {
+            return;
+        }
+
+        //REMOVE FROM WAITING POOL TO BE ADDED
+
+        StatisticsCollector stats = simulation.getStats();
+        if(stats != null) {
+            stats.addOverflow();
+        }
+
     }
 
     
