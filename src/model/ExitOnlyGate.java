@@ -7,7 +7,7 @@ public class ExitOnlyGate extends Gate {
         super(id);
 
         this.lanes = new ArrayList<>();
-        this.lanes.add(new Lane(3, Direction.EXIT));
+        this.lanes.add(new Lane(id * 10 + 2, id, Direction.EXIT));
     }
 
     @Override 
