@@ -43,10 +43,10 @@ public class StatisticsCollector {
     }
     
     
-    private List<Double> queueSamples;
-    private List<Double> waitTimes;
-    private List<Double> exitWaitTimes;
-    private List<Double> parkingWaitTimes;
+    private List<Double> queueSamples; // queue length of arriving
+    private List<Double> waitTimes; // time in entry lane before inspection
+    private List<Double> exitWaitTimes; // time in exit lane
+    private List<Double> parkingWaitTimes; // time in waiting pool for cars that got a slot
     private Map<String, Integer> occupancy;
     private Map<String, LaneStat> laneStats;
     private Map<String, ZoneStat> zoneStats; 

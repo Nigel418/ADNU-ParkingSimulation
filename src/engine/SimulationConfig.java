@@ -19,10 +19,21 @@ public class SimulationConfig {
     }
 
     private void loadDefaultParameters() {
-        parameters.put("arrivalRate", "2.0");
-        parameters.put("peakWindowDuration", "3600.0");
+        parameters.put("arrivalRatePerHour", "180.0"); // PLACEHOLDER: "hundreds of vehicles per hour"
+        parameters.put("peakWindowDuration", "3600.0"); // 8:00-9:00 am
+        parameters.put("motorcycleShare", "0.6667"); // 2 motorcycles : 1 car
+        parameters.put("studentShare", "0.60");
+        parameters.put("facultyShare", "0.30");  // guests = the remaining 10%
+        parameters.put("gate1Share", "0.75");  // entry split Gate 1 / Gate 2
         parameters.put("carInspectionTime", "30.0");
         parameters.put("motorcycleInspectionTime", "20.0");
+        parameters.put("inspectionSpread", "0.25"); // inspection = mean * Uniform(1-0.25, 1+0.25)
+        parameters.put("exitServiceTime", "5.0"); // time to pass an exit lane (no inspection)
+        parameters.put("patienceMin", "480.0"); // 8 minutes
+        parameters.put("patienceMax", "600.0"); // 10 minutes
+        parameters.put("dwellMean", "9000.0"); // PLACEHOLDER: 2.5 h, normal distribution
+        parameters.put("dwellSd", "3600.0"); // PLACEHOLDER: 1 h
+        parameters.put("dwellMin", "900.0"); // Nobody stays past 15 minutes
     }
 
     // key-value file format
@@ -56,6 +67,14 @@ public class SimulationConfig {
         }
     }
 
+    public SimulationConfig copy() {
+        SimulationConfig c = new SimulationConfig();
+        c.seed = this.seed;
+        c.scenario = this.scenario;
+        c.parameters = new HashMap<>(this.parameters);
+        return c;
+    }
+
     //Getters and Setters
 
     public long getSeed() {
@@ -80,6 +99,18 @@ public class SimulationConfig {
 
     public String getParameters(String key) {
         return parameters.get(key);
+    }
+
+    public void setParameter(String key, double value) {
+        parameters.put(key, String.valueOf(value));
+    }
+
+    public double getDouble (String key) {
+        String value = parameters.get(key);
+        if (value == null) {
+            throw new IllegalStateException("Missing simulation Parameter: " + key);
+        }
+        return Double.parseDouble(value);
     }
 }
 
