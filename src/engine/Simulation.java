@@ -1,11 +1,25 @@
 package engine;
+
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Deque;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Random;
+
+import model.Direction;
+import model.FacultyDriver;
+import model.FacultyZone;
 import model.Gate;
+import model.Lane;
+import model.Car;
+import model.Motorcycle;
+import model.MotorcycleZone;
 import model.ParkingZone;
+import model.StudentDriver;
 import model.Vehicle;
+import model.VehicleType;
 import engine.strategy.EntryGateStrategy;
 import engine.strategy.ExitGateStrategy;
 import engine.strategy.ZoneSelectionStrategy;
@@ -13,40 +27,90 @@ import engine.strategy.ZoneSelectionStrategy;
 public class Simulation {
     private int vehicleIdCounter = 1;
     private double clock;
+    private double windowEnd;
+    private long eventSequence = 0;
     private PriorityQueue<Event> events;
     private List<Gate> gates;
     private List<ParkingZone> zones;
-    private Random rng;
+    private SimulationConfig config;
     private StatisticsCollector stats;
     private EntryGateStrategy entryGateStrategy;
     private ExitGateStrategy exitGateStrategy;
     private ZoneSelectionStrategy zoneSelectionStrategy;
-    private List<Vehicle> waitingPool = new ArrayList<>();
+    private Deque<Vehicle> waitingPool = new ArrayDeque<>(); // longest Waiter First
+
+    //ALL RANDOM STREAMS from ONE master seed as scenario changes only when gate strategy changes
+    private Random rng; // arrival times
+    private Random attributeRng; // vehicle type + driver type
+    private Random dwellRng; // dwell times
+    private Random patienceRng; // patience of each driver
+    private Random inspectionRng; // inspection-time variation
+    private Random entryGateRng; // used by the entry gate strategy
+    private Random exitGateRng; // exit gate strategy
     
-    public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, StatisticsCollector stats) {
+    public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, SimulationConfig config, StatisticsCollector stats) {
         this.clock = 0.0;
         this.events = new PriorityQueue<>();
         this.gates = gates;
         this.zones = zones;
-        this.rng = new Random(seed);
+        this.config = config;
         this.stats = stats;
 
-        this.events.offer(new ArrivalEvent(0.0));
+        Random master = new Random(config.getSeed());
+        this.rng = new Random(master.nextLong());
+        this.attributeRng = new Random(master.nextLong());
+        this.dwellRng = new Random(master.nextLong());
+        this.patienceRng = new Random(master.nextLong());
+        this.inspectionRng = new Random(master.nextLong());
+        this.entryGateRng = new Random(master.nextLong());
+        this.exitGateRng = new Random(master.nextLong());
+
+        //exit lane use configured exit service time, no inspection
+        double exitTime = config.getDouble("exitServiceTime");
+        for(Gate gate : gates) {
+            for(Lane lane : gate.getLanes()) {
+                if(lane.getDirection() == Direction.EXIT) {
+                    lane.serviceTimes(VehicleType.CAR.name(), exitTime);
+                    lane.serviceTimes(VehicleType.MOTORCYCLE.name(), exitTime);
+                }
+            }
+        }
     }
 
     public void run(double simulationDuration) {
-        
-        //ArrivalEvent starts at 0.0
+        this.windowEnd = simulationDuration;
+        stats.setWindowEnd(windowEnd);
+        for (Gate gate : gates) {
+            for (Lane lane : gate.getLanes()) {
+                lane.setObservationEnd(windowEnd);
+                stats.registerLane(lane);
+            }
+        }
+
+        seedInitialVehicles();
+        scheduleNextarrival(0.0);
+
+        boolean snapshotTaken = false;
+
+        //STOPPED HERE
         while(!events.isEmpty()) {
             Event currentEvent = events.poll();
 
-            if(currentEvent.getTime() > simulationDuration) {
-                break;
+            if(currentEvent.getTime() > windowEnd) {
+                //the system state rn is the state at the end of te window
+                if(!snapshotTaken) {
+                    stats.takeWindowEndSnapshot(zones, gates, waitingPool.size());
+                    snapshotTaken = true;
+                }
+
+                if(!(currentEvent instanceof ServiceEndEvent)) {
+                    continue;
+                }
             }
 
         //advance simulation clock to current events
             clock = currentEvent.getTime();
-
+            stats.record(currentEvent);
             currentEvent.process(this); // 'this' calls upon itself
         }
 
