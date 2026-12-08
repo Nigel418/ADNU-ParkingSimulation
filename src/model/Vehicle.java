@@ -5,11 +5,13 @@ public abstract class Vehicle {
     protected double arrivalTime;
     public Driver driver;
     protected boolean parked;
+    protected double dwellTime;
 
-    public Vehicle(int id, double arrivalTime, Driver driver) {
+    public Vehicle(int id, double arrivalTime, Driver driver, double dwellTime) {
         this.id = id;
         this.arrivalTime = arrivalTime;
         this.driver = driver;
+        this.dwellTime = dwellTime;
     }
 
     //getters
@@ -32,6 +34,10 @@ public abstract class Vehicle {
 
     public void setParked(boolean parked) {
         this.parked = parked;
+    }
+
+    public double getDwellTime() {
+        return dwellTime;
     }
 
     //hollow

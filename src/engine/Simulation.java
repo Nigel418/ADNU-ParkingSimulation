@@ -1,9 +1,11 @@
 package engine;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Random;
 import model.Gate;
 import model.ParkingZone;
+import model.Vehicle;
 import engine.strategy.EntryGateStrategy;
 import engine.strategy.ExitGateStrategy;
 import engine.strategy.ZoneSelectionStrategy;
@@ -18,6 +20,7 @@ public class Simulation {
     private EntryGateStrategy entryGateStrategy;
     private ExitGateStrategy exitGateStrategy;
     private ZoneSelectionStrategy zoneSelectionStrategy;
+    private List<Vehicle> waitingPool = new ArrayList<>();
     
     public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, StatisticsCollector stats) {
         this.clock = 0.0;
@@ -42,7 +45,32 @@ public class Simulation {
 
     }
 
-    //TO ADD WAITING POOL FCFS
+    public void addToWaitingPool(Vehicle vehicle) {
+        waitingPool.add(vehicle); //adding to back    
+    }
+
+    public void removeFromWaitingPool(Vehicle vehicle) {
+        waitingPool.remove(vehicle);
+    }
+
+    public List<Vehicle> getWaitingPool() {
+        return waitingPool;
+    }
+
+    public void notifySlotAvailable(ParkingZone parkingZone) {
+        for(Vehicle vehicle : new ArrayList<>(waitingPool)) {
+            if (parkingZone.hasFreeSlot() && parkingZone.canPark(vehicle.getDriver(), vehicle)) {
+                waitingPool.remove(vehicle); // remove from waiting pool
+                vehicle.setParked(true); //mark as parked
+                parkingZone.park(); // take slot
+
+                double dwellTime = vehicle.getDwellTime();
+                schedule(new DepartureEvent(now() + dwellTime, vehicle, parkingZone));
+
+                break;
+            }
+        }
+    }
 
     public void setEntryGateStrategy(EntryGateStrategy entryGateStrategy) {
         this.entryGateStrategy = entryGateStrategy;
