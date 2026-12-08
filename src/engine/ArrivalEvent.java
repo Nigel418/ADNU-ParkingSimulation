@@ -14,7 +14,6 @@ import model.Driver;
 import java.util.Random;
 
 public class ArrivalEvent extends Event{
-    private int vehicleIdCounter = 1;
     
     public ArrivalEvent(double time){
         super(time);
@@ -44,7 +43,7 @@ public class ArrivalEvent extends Event{
         }
 
         //creating vehicle and its chosen gate
-        Vehicle vehicle = generateRandomVehicle(rng, currentTime);
+        Vehicle vehicle = generateRandomVehicle(rng, currentTime, simulation);
 
         EntryGateStrategy gateStrategy = simulation.getEntryGateStrategy();
         Gate chosenGate = gateStrategy.chooseGate(vehicle);
@@ -64,19 +63,25 @@ public class ArrivalEvent extends Event{
     }   
 
     //Motorcycles to vehicle ratio is 2:1
-    private Vehicle generateRandomVehicle(Random rng, double currentTime) {
+    private Vehicle generateRandomVehicle(Random rng, double currentTime, Simulation simulation) {
         boolean isMotorcycle = rng.nextDouble() < (2.0 / 3.0);
+
+        int id = simulation.getNextVehicleId();
+
+        double dwellTime = 3600.0 + (rng.nextDouble() * 10800.0);
+
         Driver driver = generateRandomDriver(rng);
         if (isMotorcycle) {
-            return new Motorcycle(vehicleIdCounter++, currentTime, driver);
+            return new Motorcycle(id, currentTime, driver, dwellTime);
         } else {
-            return new Car(vehicleIdCounter++, currentTime, driver);
+            return new Car(id, currentTime, driver, dwellTime);
         }
     }
 
     //generate drivertype
     private Driver generateRandomDriver(Random rng) {
         double roll = rng.nextDouble();
+
         if(roll < 0.6) {
             return new StudentDriver();
         } else if (roll < 0.9) {

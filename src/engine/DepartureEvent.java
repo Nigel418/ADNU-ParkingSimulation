@@ -22,6 +22,8 @@ public class DepartureEvent extends Event{
         //remove parking slot from zone
         parkingZone.release();
 
+        simulation.notifySlotAvailable(parkingZone);
+
         //Use gate affinity to choose a gate
         ExitGateStrategy exitStrategy = simulation.getExitGateStrategy();
         Gate exitGate = exitStrategy.chooseGate(parkingZone);

@@ -1,8 +1,8 @@
 package model;
 
 public class Motorcycle extends Vehicle {
-    public Motorcycle(int id, double arrivalTime, Driver driver) {
-        super(id, arrivalTime, driver);
+    public Motorcycle(int id, double arrivalTime, Driver driver, double dwellTime) {
+        super(id, arrivalTime, driver, dwellTime);
     }
 
     @Override 

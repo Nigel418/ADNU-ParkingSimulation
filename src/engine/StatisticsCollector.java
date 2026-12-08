@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map; //for occupancy in zones
+import model.Direction;
+import model.Vehicle;
 
 
 public class StatisticsCollector {
@@ -25,14 +27,14 @@ public class StatisticsCollector {
     public void record(Event event) {
         double eventTime = event.getTime();
 
-        if (event instanceof ArrivalEvent) {
-            //placeholder
-        } else if (event instanceof ServiceEndEvent) {
-            //placeholder
+        ServiceEndEvent sEvent = (ServiceEndEvent) event;
+        if (sEvent.getLane().getDirection() == Direction.ENTRY) {
+            double waitTime = eventTime - sEvent.getVehicle().getArrivalTime() - sEvent.getVehicle().inspectionTime();
+            if (waitTime > 0) {
+                recordWaitTime(waitTime);
+            }
         } else if (event instanceof PatienceExpiryEvent) {
-            //placeholder
-        } else if (event instanceof DepartureEvent) {
-            //placeholder
+            addOverflow();
         }
     }
 
@@ -83,5 +85,10 @@ public class StatisticsCollector {
 
     public int getOverflowOutside() {
         return overflowOutside;
+    }
+
+    public void recordDeparture(Vehicle vehicle, double departureTime) {
+        double totalTimeOnCampus = departureTime - vehicle.getArrivalTime();
+        //later
     }
 }

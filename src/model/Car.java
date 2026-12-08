@@ -1,8 +1,8 @@
 package model;
 
 public class Car extends Vehicle {
-    public Car(int id, double arrivalTime, Driver driver) {
-        super(id, arrivalTime, driver);
+    public Car(int id, double arrivalTime, Driver driver, double dwellTime) {
+        super(id, arrivalTime, driver, dwellTime);
     }
 
     @Override 

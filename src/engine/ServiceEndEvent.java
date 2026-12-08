@@ -29,11 +29,20 @@ public class ServiceEndEvent extends Event{
             if (selectedZone != null && selectedZone.hasFreeSlot()) {
                 //found spot with free spot
                 selectedZone.park();
-                //rest is later
+                vehicle.setParked(true);
+
+                //Schedule Departure after dwell
+                double dwellTime = vehicle.getDwellTime();
+                simulation.schedule(new DepartureEvent(currentTime + dwellTime, vehicle, selectedZone));
+            } else {
+                simulation.addToWaitingPool(vehicle);
             }
 
         } else if (lane.getDirection() == Direction.EXIT) {
-            //TODO LATER
+            StatisticsCollector stats = simulation.getStats();
+            if(stats != null) {
+                stats.recordDeparture(vehicle, currentTime);
+            }
         }
 
         // updates busy status and polls the next vehicle

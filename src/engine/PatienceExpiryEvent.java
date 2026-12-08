@@ -14,7 +14,7 @@ public class PatienceExpiryEvent extends Event{
             return;
         }
 
-        //REMOVE FROM WAITING POOL TO BE ADDED
+        simulation.removeFromWaitingPool(vehicle);  
 
         StatisticsCollector stats = simulation.getStats();
         if(stats != null) {

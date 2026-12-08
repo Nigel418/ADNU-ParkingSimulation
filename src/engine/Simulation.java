@@ -11,6 +11,7 @@ import engine.strategy.ExitGateStrategy;
 import engine.strategy.ZoneSelectionStrategy;
 
 public class Simulation {
+    private int vehicleIdCounter = 1;
     private double clock;
     private PriorityQueue<Event> events;
     private List<Gate> gates;
@@ -47,6 +48,11 @@ public class Simulation {
 
     public void addToWaitingPool(Vehicle vehicle) {
         waitingPool.add(vehicle); //adding to back    
+
+        double patienceSeconds = 480 + (rng.nextDouble() * 120);
+        double expiryTime = now() + patienceSeconds;
+
+        schedule(new PatienceExpiryEvent(expiryTime, vehicle));
     }
 
     public void removeFromWaitingPool(Vehicle vehicle) {
@@ -95,6 +101,10 @@ public class Simulation {
 
     public double now(){
         return clock;
+    }
+
+    public int getNextVehicleId() {
+    return vehicleIdCounter++;
     }
 
     public Random getRNG() {
