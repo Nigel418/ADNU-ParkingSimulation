@@ -16,11 +16,13 @@ public class StatisticsCollector {
     private List<Double> waitTimes;
     private Map<String, Integer> occupancy;
     private int overflowOutside;
+    private List<Double> campusTimes;
 
     public StatisticsCollector() {
         this.queueSamples = new ArrayList<>();
         this.waitTimes = new ArrayList<>();
         this.occupancy = new HashMap<>();
+        this.campusTimes = new ArrayList<>();
         this.overflowOutside = 0;
     };
 
@@ -63,6 +65,11 @@ public class StatisticsCollector {
             writer.println("Total Wait Times Samples, " + waitTimes.size());
             writer.println("Total Queue Length Samples, " + queueSamples.size());
 
+            //AVG campus time
+            double avgCampusTime = campusTimes.isEmpty() ? 0.0 : campusTimes.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
+            writer.println("Average Time on Campus (seconds), " + avgCampusTime);
+            writer.println("Total Departures Recorded, " + campusTimes.size());
+
             for (Map.Entry<String, Integer> entry : occupancy.entrySet()) {
                 writer.println("Zone Occupancy (" + entry.getKey() + "), " + entry.getValue());
             }
@@ -89,6 +96,6 @@ public class StatisticsCollector {
 
     public void recordDeparture(Vehicle vehicle, double departureTime) {
         double totalTimeOnCampus = departureTime - vehicle.getArrivalTime();
-        //later
+        campusTimes.add(totalTimeOnCampus);
     }
 }

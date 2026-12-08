@@ -68,7 +68,7 @@ public class ArrivalEvent extends Event{
 
         int id = simulation.getNextVehicleId();
 
-        double dwellTime = 3600.0 + (rng.nextDouble() * 10800.0);
+        double dwellTime = 3600.0 + (rng.nextDouble() * 10800.0); //dwell time for a car in campus is long since its rush hour
 
         Driver driver = generateRandomDriver(rng);
         if (isMotorcycle) {
