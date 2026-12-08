@@ -28,7 +28,7 @@ public class Simulation {
     private int vehicleIdCounter = 1;
     private double clock;
     private double windowEnd;
-    private long eventSequence = 0;
+    private long eventSequence = 0; // later at schedule
     private PriorityQueue<Event> events;
     private List<Gate> gates;
     private List<ParkingZone> zones;
@@ -88,11 +88,9 @@ public class Simulation {
         }
 
         seedInitialVehicles();
-        scheduleNextarrival(0.0);
+        scheduleNextArrival(0.0);
 
         boolean snapshotTaken = false;
-
-        //STOPPED HERE
         while(!events.isEmpty()) {
             Event currentEvent = events.poll();
 
@@ -114,22 +112,113 @@ public class Simulation {
             currentEvent.process(this); // 'this' calls upon itself
         }
 
+        if(!snapshotTaken) {
+            stats.takeWindowEndSnapshot(zones, gates, waitingPool.size());
+        }
+    }
+
+    // Poisson process: -ln(1-U)/rate
+    public void scheduleNextArrival(double from) {
+        double ratePerSecond = config.getDouble("arrivalRatePerHour") / 3600.0;
+        double gap = -Math.log(1.0 - rng.nextDouble()) / ratePerSecond;
+        double next = from + gap;
+        if (next < windowEnd) {
+            schedule(new ArrivalEvent(next));
+        }
+    }
+
+    public double sampleDwellTime() {
+        double d = config.getDouble("dwellMean") + config.getDouble("dwellSd") * dwellRng.nextGaussian();
+        return Math.max(config.getDouble("dwellMin"), d);
+    }
+
+    public double samplePatience() {
+        double min = config.getDouble("patienceMin");
+        double max = config.getDouble("patienceMax");
+        return min + patienceRng.nextDouble() * (max - min);
+    }
+
+    public double sampleInspectionFactor() {
+        double spread = config.getDouble("inspectionSpread");
+        return 1.0 - spread + 2.0 * spread * inspectionRng.nextDouble();
+    }
+
+    //Vehicles already parked when rush begins
+    private void seedInitialVehicles() {
+        for (ParkingZone zone : zones) {
+            stats.initOccupancy(zone.getName(), zone.getOccupied(), zone instanceof MotorcycleZone ? -1 : zone.getCapacity());
+            for (int i = 0; i < zone.getInitialOccupancy(); i++) {
+                double dwell = sampleDwellTime();
+                Vehicle vehicle;
+                if (zone instanceof MotorcycleZone) {
+                    vehicle = new Motorcycle(getNextVehicleId(), -1.0, new StudentDriver(), dwell);
+                } else if (zone instanceof FacultyZone) {
+                    vehicle = new Car(getNextVehicleId(), -1.0, new FacultyDriver(), dwell);
+                } else {
+                    vehicle = new Car(getNextVehicleId(), -1.0, new StudentDriver(), dwell);
+                }
+                vehicle.setParked(true);
+                schedule(new DepartureEvent(dwell, vehicle, zone));
+            }
+        }
+    }
+
+    //gate lanes (used by arrivals and departure)
+
+    public void sendToLane(Lane lane, Vehicle vehicle) {
+        vehicle.setLaneEntryTimee(now());
+        if (lane.getDirection() == Direction.ENTRY) {
+            stats.recordQueueSample(lane.getQueueSize()); // queue length seen by an arriving vehicle
+        }
+        if (!lane.isBusy()) {
+            lane.startService(now());
+            stats.recordLaneWait(lane, 0.0);
+            schedule(new ServiceEndEvent(now() + lane.serviceTimeFor(vehicle), vehicle, lane));
+        } else {
+            lane.enqueue(vehicle, now());
+        }
+    }
+
+    // Vehicle booth is done, pull to next one
+
+    public void completeService(Lane lane) {
+        Vehicle next = lane.endService(now());
+        if (next != null) {
+            stats.recordLaneWait(lane, now() - next.getLaneEntryTime());
+            schedule(new ServiceEndEvent(now() + lane.serviceTimeFor(next), next, lane));
+        }
+    }
+
+    //Parking
+
+    public boolean parkVehicle(Vehicle vehicle, ParkingZone zone) {
+        if (!zone.park()) {
+            return false;
+        }
+        vehicle.setParked(true);
+        stats.updateOccupancy(zone.getName(), zone.getOccupied(), now());
+        schedule(new DepartureEvent(now() + vehicle.getDwellTime(), vehicle, zone));
+        return true;
+    }
+
+    public void releaseSlot(ParkingZone zone, Vehicle vehicle) {
+        zone.release();
+        vehicle.setParked(false);
+        stats.updateOccupancy(zone.getName(), zone.getOccupied(), now());
     }
 
     public void addToWaitingPool(Vehicle vehicle) {
-        waitingPool.add(vehicle); //adding to back    
-
-        double patienceSeconds = 480 + (rng.nextDouble() * 120);
-        double expiryTime = now() + patienceSeconds;
-
-        schedule(new PatienceExpiryEvent(expiryTime, vehicle));
+        waitingPool.addLast(vehicle); // adding to back
+        vehicle.setWaitingSince(now());
+        // patience was drawn when the vehicle was created, so it is the same in every scenario
+        schedule(new PatienceExpiryEvent(now() + vehicle.getPatience(), vehicle));
     }
 
-    public void removeFromWaitingPool(Vehicle vehicle) {
-        waitingPool.remove(vehicle);
+    public boolean removeFromWaitingPool(Vehicle vehicle) {
+        return waitingPool.remove(vehicle);
     }
 
-    public List<Vehicle> getWaitingPool() {
+    public Collection<Vehicle> getWaitingPool() {
         return waitingPool;
     }
 
@@ -137,16 +226,14 @@ public class Simulation {
         for(Vehicle vehicle : new ArrayList<>(waitingPool)) {
             if (parkingZone.hasFreeSlot() && parkingZone.canPark(vehicle.getDriver(), vehicle)) {
                 waitingPool.remove(vehicle); // remove from waiting pool
-                vehicle.setParked(true); //mark as parked
-                parkingZone.park(); // take slot
-
-                double dwellTime = vehicle.getDwellTime();
-                schedule(new DepartureEvent(now() + dwellTime, vehicle, parkingZone));
-
-                break;
+                stats.recordParkedAfterWait(now() - vehicle.getWaitingSince());
+                parkVehicle(vehicle, parkingZone);
+                return;
             }
         }
     }
+    
+    //Strategy
 
     public void setEntryGateStrategy(EntryGateStrategy entryGateStrategy) {
         this.entryGateStrategy = entryGateStrategy;
@@ -166,6 +253,7 @@ public class Simulation {
 
 
     public void schedule(Event event) {
+        //to be added
         events.offer(event);
     }
 
@@ -173,12 +261,32 @@ public class Simulation {
         return clock;
     }
 
+    public double getWindowEnd() {
+        return windowEnd;
+    }
+
     public int getNextVehicleId() {
     return vehicleIdCounter++;
     }
 
+    public SimulationConfig getConfig() {
+        return config;
+    }
+
     public Random getRNG() {
         return rng;
+    }
+
+    public Random getAttributeRNG() {
+        return attributeRng;
+    }
+
+    public Random getEntryGateRNG() {
+        return entryGateRng;
+    }
+
+    public Random getExitGateRNG() {
+        return exitGateRng;
     }
 
     public StatisticsCollector getStats() {

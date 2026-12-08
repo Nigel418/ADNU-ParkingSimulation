@@ -131,6 +131,11 @@ public class StatisticsCollector {
             motorcyclesParked++;
         }
     }
+
+    public void recordParkedAfterWait(double wait) {
+        parkedAfterWait++;
+        parkingWaitTimes.add(wait);
+    }
     
     public void initOccupancy(String zoneName, int currentOccupancy, int capacity) {
         ZoneStat z = new ZoneStat();
