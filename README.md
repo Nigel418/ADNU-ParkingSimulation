@@ -20,7 +20,7 @@ December 7 - Completed all the classes in the `model` component, including their
 December 8 to now - Completed all the classes in the `engine` component, including their child classes, then development went to the `main` file for testing.
 
 
-## Planned Features
+## Features of the Simulation
 
 -
 
