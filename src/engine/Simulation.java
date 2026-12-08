@@ -30,6 +30,8 @@ public class Simulation {
         this.zones = zones;
         this.rng = new Random(seed);
         this.stats = stats;
+
+        this.events.offer(new ArrivalEvent(0.0));
     }
 
     public void run(double simulationDuration) {
@@ -37,6 +39,10 @@ public class Simulation {
         //ArrivalEvent starts at 0.0
         while(!events.isEmpty()) {
             Event currentEvent = events.poll();
+
+            if(currentEvent.getTime() > simulationDuration) {
+                break;
+            }
 
         //advance simulation clock to current events
             clock = currentEvent.getTime();
