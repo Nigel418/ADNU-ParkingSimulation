@@ -5,6 +5,10 @@ public class MotorcycleZone extends ParkingZone {
         super(name, capacity);
     }
 
+    public MotorcycleZone(String name, int capacity, int initialOccupancy) {
+        super(name, capacity, initialOccupancy);
+    }
+
     @Override 
     public boolean hasFreeSlot() {
         return true;
