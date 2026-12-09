@@ -1,0 +1,75 @@
+Scenario,Metric,Mean,StdDev,CI95_HalfWidth,Replications
+"Baseline: weighted 75/25 entry",Total Arrivals,180.7667,16.8864,6.3048,30
+"Baseline: weighted 75/25 entry",Car Arrivals,57.9000,8.4296,3.1473,30
+"Baseline: weighted 75/25 entry",Motorcycle Arrivals,122.8667,12.3421,4.6081,30
+"Baseline: weighted 75/25 entry",Cars Parked Immediately,0,0,0,30
+"Baseline: weighted 75/25 entry",Motorcycles Parked,0,0,0,30
+"Baseline: weighted 75/25 entry",Cars Parked After Waiting,2.3000,1.8223,0.6804,30
+"Baseline: weighted 75/25 entry",Overflow Outside,6.1000,5.3198,1.9862,30
+"Baseline: weighted 75/25 entry",Cars Still Waiting At Window End,5.4333,2.4167,0.9023,30
+"Baseline: weighted 75/25 entry",Vehicles Still In Entry Gates At Window End,5.0333,5.1023,1.9050,30
+"Baseline: weighted 75/25 entry",Overflow Rate (% of car arrivals),9.9171,8.3057,3.1011,30
+"Baseline: weighted 75/25 entry",Avg Entry Wait (s),56.4296,32.6439,12.1881,30
+"Baseline: weighted 75/25 entry",Max Entry Wait (s),229.5082,100.2735,37.4385,30
+"Baseline: weighted 75/25 entry",Avg Queue Length Seen By Arrivals,2.0502,1.3608,0.5081,30
+"Baseline: weighted 75/25 entry",Avg Parking Wait (s),287.7134,187.3945,69.9664,30
+"Baseline: weighted 75/25 entry",Departures Of Window Arrivals,3.9000,1.8448,0.6888,30
+"Baseline: weighted 75/25 entry",Departures Of Initial Vehicles,14.2000,4.9018,1.8302,30
+"Baseline: weighted 75/25 entry",Avg Time On Campus (s),1634.5302,375.4736,140.1884,30
+"Baseline: weighted 75/25 entry",Gate1ENTRY Avg Wait (s),73.0447,42.5590,15.8900,30
+"Baseline: weighted 75/25 entry",Gate1ENTRY Max Wait (s),229.5082,100.2735,37.4385,30
+"Baseline: weighted 75/25 entry",Gate1ENTRY Avg Queue Length,2.7539,1.7809,0.6649,30
+"Baseline: weighted 75/25 entry",Gate1ENTRY Max Queue Length,10.2333,4.3366,1.6191,30
+"Baseline: weighted 75/25 entry",Gate1ENTRY Queue At Window End,3.7000,5.0525,1.8864,30
+"Baseline: weighted 75/25 entry",Gate1ENTRY Utilization,0.8450,0.0828,0.0309,30
+"Baseline: weighted 75/25 entry",Gate1EXIT Avg Wait (s),0.0978,0.2536,0.0947,30
+"Baseline: weighted 75/25 entry",Gate1EXIT Max Wait (s),0.6772,1.7255,0.6442,30
+"Baseline: weighted 75/25 entry",Gate1EXIT Avg Queue Length,0.0002,0.0005,0.0002,30
+"Baseline: weighted 75/25 entry",Gate1EXIT Max Queue Length,0.1667,0.3790,0.1415,30
+"Baseline: weighted 75/25 entry",Gate1EXIT Queue At Window End,0,0,0,30
+"Baseline: weighted 75/25 entry",Gate1EXIT Utilization,0.0066,0.0032,0.0012,30
+"Baseline: weighted 75/25 entry",Gate2ENTRY Avg Wait (s),5.3608,2.8149,1.0510,30
+"Baseline: weighted 75/25 entry",Gate2ENTRY Max Wait (s),40.4046,10.8699,4.0584,30
+"Baseline: weighted 75/25 entry",Gate2ENTRY Avg Queue Length,0.0680,0.0393,0.0147,30
+"Baseline: weighted 75/25 entry",Gate2ENTRY Max Queue Length,1.9667,0.5561,0.2076,30
+"Baseline: weighted 75/25 entry",Gate2ENTRY Queue At Window End,0.1000,0.4026,0.1503,30
+"Baseline: weighted 75/25 entry",Gate2ENTRY Utilization,0.2908,0.0420,0.0157,30
+"Baseline: weighted 75/25 entry",Gate2EXIT Avg Wait (s),0.3931,0.7553,0.2820,30
+"Baseline: weighted 75/25 entry",Gate2EXIT Max Wait (s),2.5225,4.0288,1.5042,30
+"Baseline: weighted 75/25 entry",Gate2EXIT Avg Queue Length,0.0010,0.0019,0.0007,30
+"Baseline: weighted 75/25 entry",Gate2EXIT Max Queue Length,0.5667,0.8172,0.3051,30
+"Baseline: weighted 75/25 entry",Gate2EXIT Queue At Window End,0,0,0,30
+"Baseline: weighted 75/25 entry",Gate2EXIT Utilization,0.0113,0.0046,0.0017,30
+"Baseline: weighted 75/25 entry",Gate3EXIT Avg Wait (s),0.5744,1.0519,0.3927,30
+"Baseline: weighted 75/25 entry",Gate3EXIT Max Wait (s),2.6893,4.4533,1.6627,30
+"Baseline: weighted 75/25 entry",Gate3EXIT Avg Queue Length,0.0011,0.0027,0.0010,30
+"Baseline: weighted 75/25 entry",Gate3EXIT Max Queue Length,0.5667,0.8976,0.3351,30
+"Baseline: weighted 75/25 entry",Gate3EXIT Queue At Window End,0,0,0,30
+"Baseline: weighted 75/25 entry",Gate3EXIT Utilization,0.0072,0.0031,0.0012,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Back) Occupancy At Window End,26.5667,4.8043,1.7938,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Back) Avg Occupancy,22.0022,1.8923,0.7065,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Back) Peak Occupancy,26.6667,4.8090,1.7955,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Back) Utilization (%),68.7569,5.9135,2.2079,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front Faculty) Occupancy At Window End,6.2667,1.2299,0.4592,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front Faculty) Avg Occupancy,5.9493,0.4077,0.1522,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front Faculty) Peak Occupancy,6.5000,1.0748,0.4013,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front Faculty) Utilization (%),59.4925,4.0771,1.5223,30
+"Baseline: weighted 75/25 entry",Zone Belardo Building Occupancy At Window End,12.3000,0.8769,0.3274,30
+"Baseline: weighted 75/25 entry",Zone Belardo Building Avg Occupancy,12.7114,0.3794,0.1417,30
+"Baseline: weighted 75/25 entry",Zone Belardo Building Peak Occupancy,13,0,0,30
+"Baseline: weighted 75/25 entry",Zone Belardo Building Utilization (%),60.5306,1.8069,0.6746,30
+"Baseline: weighted 75/25 entry",Zone Tennis Court Occupancy At Window End,4.7333,0.4498,0.1679,30
+"Baseline: weighted 75/25 entry",Zone Tennis Court Avg Occupancy,4.8861,0.2289,0.0855,30
+"Baseline: weighted 75/25 entry",Zone Tennis Court Peak Occupancy,5,0,0,30
+"Baseline: weighted 75/25 entry",Zone Tennis Court Utilization (%),54.2895,2.5438,0.9497,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front) Occupancy At Window End,46.9000,5.8034,2.1668,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front) Avg Occupancy,38.7499,2.6035,0.9720,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front) Peak Occupancy,47.0667,5.4957,2.0519,30
+"Baseline: weighted 75/25 entry",Zone Alingal Building (Front) Utilization (%),77.4998,5.2069,1.9441,30
+"Baseline: weighted 75/25 entry",Zone Coco Cafe Occupancy At Window End,27.3667,3.0454,1.1371,30
+"Baseline: weighted 75/25 entry",Zone Coco Cafe Avg Occupancy,23.3243,2.0101,0.7505,30
+"Baseline: weighted 75/25 entry",Zone Coco Cafe Peak Occupancy,27.4000,3.0354,1.1333,30
+"Baseline: weighted 75/25 entry",Zone Coco Cafe Utilization (%),80.4286,6.9315,2.5880,30
+"Baseline: weighted 75/25 entry",Zone Dolan Building Occupancy At Window End,222.2667,12.0629,4.5038,30
+"Baseline: weighted 75/25 entry",Zone Dolan Building Avg Occupancy,163.2857,6.7125,2.5062,30
+"Baseline: weighted 75/25 entry",Zone Dolan Building Peak Occupancy,222.5000,11.9619,4.4661,30

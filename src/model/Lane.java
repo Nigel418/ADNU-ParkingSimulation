@@ -113,7 +113,7 @@ public class Lane {
     }
 
     public String getLabel() {
-        return "Gate" + gateId + "" + direction;
+        return "Gate" + gateId + " " + direction;
     }
 
     public void serviceTimes(String vehicleType, double time) {
