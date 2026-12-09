@@ -10,15 +10,14 @@ public class PatienceExpiryEvent extends Event{
 
     @Override
     public void process(Simulation simulation) {
+        //Already gets slot while waiting ->expiry is then ignored
         if(vehicle.isParked()) {
             return;
         }
 
-        simulation.removeFromWaitingPool(vehicle);  
-
-        StatisticsCollector stats = simulation.getStats();
-        if(stats != null) {
-            stats.addOverflow();
+        //counts overflow if the car was still waiting
+        if (simulation.removeFromWaitingPool(vehicle)) {
+            simulation.getStats().addOverflow();
         }
 
     }
