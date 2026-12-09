@@ -173,6 +173,13 @@ Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are 
 | `patienceMin` / `patienceMax` | 480 / 600 | 8–10 minutes of patience |
 | `dwellMean` / `dwellSd` / `dwellMin` | 9000 / 3600 / 900 | Normal dwell time, truncated |
 
+### Key metrics
+
+- **Entry wait** (average and max) per gate, plus lane **utilization** and **queue length** (time-averaged).
+- **Overflow Outside**: cars that gave up waiting for a slot, and the overflow rate as a share of car arrivals.
+- **Vehicles Still In Entry Gates At Window End**: backlog at 9:00. *Read this together with overflow*: a car stuck at the gate has not yet competed for a slot, so a congested gate can make overflow look artificially low.
+- **Zone occupancy**: at window end, time-averaged and peak.
+
 ## Scope
 
 **In scope:** morning rush with a non-empty start, three gates, zone restrictions by driver type, patience and overflow, gate-selection strategies, parking availability and gate congestion analysis.
