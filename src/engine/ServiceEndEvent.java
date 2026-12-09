@@ -19,6 +19,7 @@ public class ServiceEndEvent extends Event{
     @Override
     public void process(Simulation simulation) {
         double currentTime = simulation.now();
+        StatisticsCollector stats = simulation.getStats();
 
         //Handles entry and exit
         if(lane.getDirection() == Direction.ENTRY) {
@@ -39,20 +40,10 @@ public class ServiceEndEvent extends Event{
             }
 
         } else if (lane.getDirection() == Direction.EXIT) {
-            StatisticsCollector stats = simulation.getStats();
-            if(stats != null) {
-                stats.recordDeparture(vehicle, currentTime);
-            }
+            stats.recordDeparture(vehicle, currentTime);
         }
 
-        // updates busy status and polls the next vehicle
-        Vehicle nextVehicle = lane.endService();
-
-        if(nextVehicle != null) {
-            double serviceDuration = nextVehicle.inspectionTime();
-            double nextServiceEndTime = currentTime + serviceDuration;
-            simulation.schedule(new ServiceEndEvent(nextServiceEndTime, nextVehicle, lane));
-        }
+        simulation.completeService(lane);
     }
 
     public Vehicle getVehicle() {
