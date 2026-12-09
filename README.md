@@ -120,6 +120,7 @@ java -cp out Main
 
 ## Expected Output
 | File | Contents |
+|---|---|
 | `simulation_results.csv` | Every Metric for one reproducable run. With the addition of a count of events processed by type |
 | `replication_results.csv` | Mean, standard deviation and 95% CI half-width (Margin of Error) of every metric for each scenario, over 30 seeds. (Essentially it tells us how accurate our mean is across 30 randomized seeds) |
 
