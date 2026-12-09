@@ -134,7 +134,7 @@ java -cp out Main
 
 ## Configuration
 
-Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are in seconds. They can also be overridden from a `key=value` file with `config.load("file.txt")`.
+Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are in seconds.
 
 | Parameter | Default | Meaning |
 |---|---|---|
