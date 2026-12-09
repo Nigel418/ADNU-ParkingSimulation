@@ -69,7 +69,7 @@ src/
 **December 8**  - Completed all the classes in the `engine` component, including their child classes, then development went to the `main` file for testing.
 
 
-**December 9 to now**---
+**December 9**:
 
 1. added illegal state exception for zones with undefined or mispelt zones in `src/engine/strategy/ZoneAffinityStrategy.java` 
 
@@ -88,6 +88,8 @@ src/
 8. Altered ServiceEndEvent to new simulation  process `src/engine/ServiceEndEvent.java`
 
 9. added comments `src/engine/strategy/StandardZoneSelectionStrategy.java`
+
+10. Made the necessary changes to produce accurate results within the simulation
 
 ## Object-oriented design
 
@@ -115,6 +117,12 @@ Run these from the folder that contains `src/`.
 javac -d out $(find src -name "*.java")
 java -cp out Main
 ```
+
+## Expected Output
+| File | Contents |
+| `simulation_results.csv` | Every Metric for one reproducable run. With the addition of a count of events processed by type |
+| `replication_results.csv` | Mean, standard deviation and 95% CI half-width (Margin of Error) of every metric for each scenario, over 30 seeds. (Essentially it tells us how accurate our mean is across 30 randomized seeds) |
+
 
 ## Configuration
 
