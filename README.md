@@ -52,7 +52,6 @@ src/
 
 ## Project Development
 
----
 
 **November 24 to December 4** - Established the initial project structure and the necessary blueprints by creating two main packages: `model` and `engine`.
 
