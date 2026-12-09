@@ -8,7 +8,6 @@ import model.Lane;
 import model.Motorcycle;
 import model.Car;
 import model.StudentDriver;
-import engine.strategy.EntryGateStrategy;
 import model.Driver;
 
 import java.util.Random;
@@ -25,66 +24,62 @@ public class ArrivalEvent extends Event{
         double currentTime = simulation.now();
 
         //check if it is still peak window 8:00 - 9:00 am
-        //We will measure in seconds because inspection times use seconds as their unit
-        double peakWindowEnd = 3600.0;
-        if (currentTime >= peakWindowEnd) {
+        if (currentTime >= simulation.getWindowEnd()) {
             return; //stop generation of cars
         }
 
-        //Utilizing Poisson Process Formula for arrivals
-        double arrivalRate = 2.0;
-        Random rng = simulation.getRNG();
-        double interArrivalTime = -Math.log(1.0 - rng.nextDouble()) / arrivalRate;
-        //adds to the time in the simulation assuming not over 3600
-        double nextArrivalTime = currentTime + interArrivalTime;  
-
-        if(nextArrivalTime <= peakWindowEnd) {
-            simulation.schedule(new ArrivalEvent(nextArrivalTime));
-        }
-
+        //Poisson process -- scheduling next arrival with its rate coming from SimulationConfig
+        simulation.scheduleNextArrival(currentTime);
+        
         //creating vehicle and its chosen gate
-        Vehicle vehicle = generateRandomVehicle(rng, currentTime, simulation);
+        Vehicle vehicle = generateRandomVehicle(simulation, currentTime);
+        simulation.getStats().recordArrival(vehicle);
 
-        EntryGateStrategy gateStrategy = simulation.getEntryGateStrategy();
-        Gate chosenGate = gateStrategy.chooseGate(vehicle);
-
+        Gate chosenGate = simulation.getEntryGateStrategy().chooseGate(vehicle);
         Lane entryLane = chosenGate.getLane(Direction.ENTRY);
-
-        // Route to entry lane
-        if(!entryLane.isBusy()) {
-            entryLane.setBusy(true);
-            double serviceDuration = vehicle.inspectionTime();
-            double serviceEndTime = currentTime + serviceDuration;
-            simulation.schedule(new ServiceEndEvent(serviceEndTime, vehicle, entryLane));
-        } else {
-            entryLane.enqueue(vehicle);
-        }
-
-    }   
-
-    //Motorcycles to vehicle ratio is 2:1
-    private Vehicle generateRandomVehicle(Random rng, double currentTime, Simulation simulation) {
-        boolean isMotorcycle = rng.nextDouble() < (2.0 / 3.0);
-
-        int id = simulation.getNextVehicleId();
-
-        double dwellTime = 3600.0 + (rng.nextDouble() * 10800.0); //dwell time for a car in campus is long since its rush hour
-
-        Driver driver = generateRandomDriver(rng);
-        if (isMotorcycle) {
-            return new Motorcycle(id, currentTime, driver, dwellTime);
-        } else {
-            return new Car(id, currentTime, driver, dwellTime);
-        }
+        
+        // Route to entry lane (start inspection at once if idle, otherwise queue)
+        simulation.sendToLane(entryLane, vehicle);
     }
 
-    //generate drivertype
-    private Driver generateRandomDriver(Random rng) {
-        double roll = rng.nextDouble();
 
-        if(roll < 0.6) {
+    //Motorcycles to vehicle ratio is 2:1
+    private Vehicle generateRandomVehicle(Simulation simulation, double currentTime) {
+        SimulationConfig config = simulation.getConfig();
+        Random attributes = simulation.getAttributeRNG();
+
+        boolean isMotorcycle = attributes.nextDouble() < config.getDouble("motorcycleShare");
+        Driver driver = generateRandomDriver(attributes, config);
+
+        // every random quantity is drawn for EVERY vehicle (cars and motorcycles) so the
+        // streams stay aligned between scenarios
+        double dwellTime = simulation.sampleDwellTime();
+        double patience = simulation.samplePatience();
+        double inspectionFactor = simulation.sampleInspectionFactor();
+
+        int id = simulation.getNextVehicleId();
+        Vehicle vehicle;
+        if (isMotorcycle) {
+            vehicle = new Motorcycle(id, currentTime, driver, dwellTime);
+            vehicle.setMeanInspectionTime(config.getDouble("motorcycleInspectionTime"));
+        } else {
+            vehicle = new Car(id, currentTime, driver, dwellTime);
+            vehicle.setMeanInspectionTime(config.getDouble("carInspectionTime"));
+        }
+        vehicle.setPatience(patience);
+        vehicle.setInspectionFactor(inspectionFactor);
+        return vehicle;
+    }
+
+    //generate drivertype (stu - 60%, f - 30%, g - 10%)
+    private Driver generateRandomDriver(Random attributes, SimulationConfig config) {
+        double roll = attributes.nextDouble();
+        double student = config.getDouble("studentShare");
+        double faculty = config.getDouble("facultyShare");
+
+        if(roll < student) {
             return new StudentDriver();
-        } else if (roll < 0.9) {
+        } else if (roll < student + faculty) {
             return new FacultyDriver();
         } else {
             return new GuestDriver();
