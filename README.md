@@ -150,6 +150,30 @@ Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are 
 
 ## Campus Layout
 
+### Gates
+
+| Gates | Entry | Exit | Notes |
+|---|---|---|---|
+| 1 | yes | yes | Main gate receives 75% of its arrivals |
+| 2 | yes | yes | Second Gate recieves 25% of its arrivals |
+| 3 | no | yes | Exit only gate situated next to parking areas |
+
+*Entry lanes inspect vehicles, 30 seconds for cars and 20 seconds for motorcycles*
+
+### Parking Zones
+
+| Zone | Type | Capacity |
+|---|---|---|
+| Alingal Building (Back) | Faculty | 32 |
+| Alingal Building (Front) | Faculty | 10 |
+| Alingal Building (Front) | Guest/Student | 50 |
+| Belardo Building | Faculty | 21 |
+| Tennis Court | Faculty | 9 |
+| Coco Cafe | Guest/Student | 29 |
+| Dolan Building | Motorcycle | unlimited |
+
+*Faculty total of 72. Guest/Student total of 79. Capacities use lower end of the ranges observed on campus*
+
 ## Scope
 
 **In scope:** morning rush with a non-empty start, three gates, zone restrictions by driver type, patience and overflow, gate-selection strategies, parking availability and gate congestion analysis.
