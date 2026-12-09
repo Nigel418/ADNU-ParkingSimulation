@@ -1,26 +1,75 @@
 # ADNU-Parking-and-Mobility-Simulator
 
-A Java-based parking and mobility simulation system based off the campus environment of Ateneo de Naga University, developed in partial fulfillment for the requirements of CSMC211 (Object-oriented Programming).
+A backend-only, discrete-event simulation of the morning rush (8:00–9:00 am) at a university campus, written in Java using the four pillars of object-oriented programming. It models how students, faculty and guests arrive by car or motorcycle, queue for gate inspection, look for parking under zone restrictions, wait with limited patience, and leave through the gates.
 
-## Project Status
+**Group members:** Javy T. Balane, Jullian Jay T. Ordinario, Nigel Benedict C. Pepino, Gian Audric Saavedra
 
-### Project Development
-November 24 to December 4 - Established the initial project structure and the necessary blueprints by creating two main packages: `model` and `engine`.
+---
+
+## What This Project Answers
+
+- How long do vehicles wait at each entry gate, and how busy is each gate?
+- How many cars give up and park outside because the lots are full (overflow)?
+- Does a smarter gate-selection rule (shortest queue) beat the fixed 75/25 split?
+- What happens when arrivals surge by 50%?
+
+## Features of The Simulation
+
+- **Event-driven engine**: the clock jumps from event to event (arrival, inspection complete, parking, patience expiry, departure).
+- **Poisson arrivals** with a configurable rate (vehicles per hour).
+- **Single-server FIFO lane** at every gate, with time-weighted queue length and utilization.
+- **Parking rules by driver type**: faculty-only, general (guest/student, also open to faculty) and motorcycle zones.
+- **Limited patience**: cars wait 8–10 minutes for a slot, then give up (overflow).
+- **Reproducible randomness**: one master seed splits into independent random streams, so changing a gate strategy never changes the arrivals.
+- **Replications with confidence intervals**: each scenario runs 30 seeds and reports the mean and 95% CI.
+- **Pre-parked vehicles** at 8:00 (non-empty start).
+
+## Project Structure
+
+```
+src/
+├── Main.java                         # builds the campus, runs scenarios, writes CSVs
+├── engine/
+│   ├── Simulation.java               # clock, event queue, lanes, parking, random streams
+│   ├── SimulationConfig.java         # all tunable parameters (seed, rates, times, ...)
+│   ├── StatisticsCollector.java      # waits, queues, occupancy, overflow, CSV export
+│   ├── Event.java                    # abstract event
+│   ├── ArrivalEvent.java
+│   ├── ServiceEndEvent.java          # inspection / exit finished
+│   ├── PatienceExpiryEvent.java
+│   ├── DepartureEvent.java
+│   └── strategy/
+│       ├── EntryGateStrategy.java        (WeightedSplitStrategy, ShortestQueueStrategy)
+│       ├── ExitGateStrategy.java         (ZoneAffinityStrategy, UniformStrategy)
+│       └── ZoneSelectionStrategy.java    (StandardZoneSelectionStrategy)
+└── model/
+    ├── Vehicle (Car, Motorcycle)
+    ├── Driver (StudentDriver, GuestDriver, FacultyDriver)
+    ├── ParkingZone (FacultyZone, GeneralZone, MotorcycleZone)
+    ├── Gate (TwoWayGate, ExitOnlyGate)
+    └── Lane, Direction, DriverType, VehicleType
+```
+
+## Project Development
+
+---
+
+**November 24 to December 4** - Established the initial project structure and the necessary blueprints by creating two main packages: `model` and `engine`.
 
 
-December 5 - Began developing with `model` component first as it was significantly easier to start work on, and its components was the foundation needed for the rest of the project.
+**December 5** - Began developing with `model` component first as it was significantly easier to start work on, and its components was the foundation needed for the rest of the project.
 
 
-December 6 - Focused on implementing the core entities based on the UML diagram, including `Driver`, `Vehicle`, `ParkingZone` and `Lane`. 
+**December 6** - Focused on implementing the core entities based on the UML diagram, including `Driver`, `Vehicle`, `ParkingZone` and `Lane`. 
 
 
-December 7 - Completed all the classes in the `model` component, including their child classes, then development went to the `engine` package.
+**December 7** - Completed all the classes in the `model` component, including their child classes, then development went to the `engine` package.
 
 
-December 8  - Completed all the classes in the `engine` component, including their child classes, then development went to the `main` file for testing.
+**December 8**  - Completed all the classes in the `engine` component, including their child classes, then development went to the `main` file for testing.
 
 
-December 9 to now - 
+**December 9 to now**---
 
 1. added illegal state exception for zones with undefined or mispelt zones in `src/engine/strategy/ZoneAffinityStrategy.java` 
 
@@ -40,25 +89,37 @@ December 9 to now -
 
 9. added comments `src/engine/strategy/StandardZoneSelectionStrategy.java`
 
+## Object-oriented design
 
+| Pillar | Where it is used |
+|---|---|
+| **Abstraction** | `Vehicle`, `Driver`, `ParkingZone`, `Gate` and `Event` are abstract and define what subclasses must provide. |
+| **Inheritance** | `Car`/`Motorcycle`, the three driver types, the three zone types and the two gate types extend their parents. |
+| **Polymorphism** | `canPark()`, `inspectionTime()`, `zoneOrder()`, `canEnter()`, `process()` and the strategy interfaces behave differently per subclass, chosen at runtime. |
+| **Encapsulation** | State such as a lane's queue and busy flag, or a zone's occupancy, is private and changed only through methods. |
 
-
-
-
-
-
-## Features of the Simulation
-
--
-
-## Project Structure
-
-
+The code is organised into two packages: **model** (the entities) and **engine** (event processing and simulation control).
 
 ## Requirements
 
--
+- JDK 17 or newer
+- No external libraries
 
-## How To Run
+## How to build and run
 
-- 
+Run these from the folder that contains `src/`.
+
+**Linux / macOS / Git Bash**
+
+```bash
+javac -d out $(find src -name "*.java")
+java -cp out Main
+```
+
+## Configuration
+
+## Scope
+
+**In scope:** morning rush with a non-empty start, three gates, zone restrictions by driver type, patience and overflow, gate-selection strategies, parking availability and gate congestion analysis.
+
+**Out of scope:** GUI, live data, road layout and pathfinding, pedestrians, weather, accidents and violations, PWD or assigned spaces.
