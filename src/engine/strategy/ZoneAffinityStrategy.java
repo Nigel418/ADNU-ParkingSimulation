@@ -21,7 +21,7 @@ public class ZoneAffinityStrategy implements ExitGateStrategy {
     public Gate chooseGate(ParkingZone zone) {
         double[] probabilities = zoneAffinityMap.get(zone.getName());
         if (probabilities == null) {
-            return gates.get(rng.nextInt(gates.size()));
+            throw new IllegalStateException("No exit gate affinity defined for zone: " + zone.getName());
         }
         double r = rng.nextDouble();
         double cumulative = 0.0;
