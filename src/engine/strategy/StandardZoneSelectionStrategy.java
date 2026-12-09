@@ -7,6 +7,13 @@ import java.util.List;
 
 
 public class StandardZoneSelectionStrategy implements ZoneSelectionStrategy {
+
+    /*
+    - Faculty drivers try faculty zones then general
+    - Student and Guest drivers try general zones
+    - Motorcycle use motorcycle zone
+    - first zone with free slot is selected
+    */
     
     @Override 
     public ParkingZone selectZone(Driver driver, Vehicle vehicle, List<ParkingZone> availableZones) {
