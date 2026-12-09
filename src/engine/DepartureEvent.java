@@ -17,10 +17,8 @@ public class DepartureEvent extends Event{
 
     @Override
     public void process(Simulation simulation) {
-        double currentTime = simulation.now();
-
-        //remove parking slot from zone
-        parkingZone.release();
+        //remove parking slot from zone and records occupancy
+        simulation.releaseSlot(parkingZone, vehicle);
 
         simulation.notifySlotAvailable(parkingZone);
 
@@ -30,16 +28,6 @@ public class DepartureEvent extends Event{
 
         //vehicle to exit lane
         Lane exitLane = exitGate.getLane(Direction.EXIT);
-
-        if (!exitLane.isBusy()) {
-            exitLane.setBusy(true);
-            // Exit time is 5 seconds
-            double exitServiceDuration = 5.0;
-            simulation.schedule(new ServiceEndEvent(currentTime + exitServiceDuration, vehicle, exitLane));
-
-        } else {
-            exitLane.enqueue(vehicle);
-        }
+        simulation.sendToLane(exitLane, vehicle);
     }
-
 }

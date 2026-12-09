@@ -17,6 +17,10 @@ public abstract class Event implements Comparable<Event> {
         return Long.compare(this.sequence, other.sequence);
     }
 
+    void setSequence(long sequence) {
+        this.sequence = sequence;
+    }
+
     public abstract void process(Simulation simulation);
     
     public double getTime() {

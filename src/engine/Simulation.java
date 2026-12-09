@@ -253,7 +253,7 @@ public class Simulation {
 
 
     public void schedule(Event event) {
-        //to be added
+        event.setSequence(eventSequence++);
         events.offer(event);
     }
 
