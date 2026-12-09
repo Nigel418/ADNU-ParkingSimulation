@@ -89,7 +89,7 @@ src/
 
 9. added comments `src/engine/strategy/StandardZoneSelectionStrategy.java`
 
-10. Made the necessary changes to produce accurate results within the simulation
+10. Made the necessary changes to produce accurate results within the **new simulation**
 
 ## Object-oriented design
 
