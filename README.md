@@ -130,24 +130,6 @@ java -cp out Main
 | `simulation_results.csv` | Every Metric for one reproducable run. With the addition of a count of events processed by type |
 | `replication_results.csv` | Mean, standard deviation and 95% CI half-width (Margin of Error) of every metric for each scenario, over 30 seeds. (Essentially it tells us how accurate our mean is across 30 randomized seeds) |
 
-
-## Configuration
-
-Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are in seconds.
-
-| Parameter | Default | Meaning |
-|---|---|---|
-| `arrivalRatePerHour` | 180 | Poisson arrival rate |
-| `peakWindowDuration` | 3600 | Length of the rush window |
-| `motorcycleShare` | 0.6667 | 2 motorcycles per car |
-| `studentShare` / `facultyShare` | 0.60 / 0.30 | Guests are the remaining 10% |
-| `gate1Share` | 0.75 | Weighted entry split |
-| `carInspectionTime` / `motorcycleInspectionTime` | 30 / 20 | Mean inspection time |
-| `inspectionSpread` | 0.25 | Inspection = mean × Uniform(0.75, 1.25) |
-| `exitServiceTime` | 5 | Time to pass an exit lane |
-| `patienceMin` / `patienceMax` | 480 / 600 | 8–10 minutes of patience |
-| `dwellMean` / `dwellSd` / `dwellMin` | 9000 / 3600 / 900 | Normal dwell time, truncated |
-
 ## Campus Layout
 
 ### Gates
@@ -173,6 +155,23 @@ Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are 
 | Dolan Building | Motorcycle | unlimited |
 
 *Faculty total of 72. Guest/Student total of 79. Capacities use lower end of the ranges observed on campus*
+
+## Configuration
+
+Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are in seconds.
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `arrivalRatePerHour` | 180 | Poisson arrival rate |
+| `peakWindowDuration` | 3600 | Length of the rush window |
+| `motorcycleShare` | 0.6667 | 2 motorcycles per car |
+| `studentShare` / `facultyShare` | 0.60 / 0.30 | Guests are the remaining 10% |
+| `gate1Share` | 0.75 | Weighted entry split |
+| `carInspectionTime` / `motorcycleInspectionTime` | 30 / 20 | Mean inspection time |
+| `inspectionSpread` | 0.25 | Inspection = mean × Uniform(0.75, 1.25) |
+| `exitServiceTime` | 5 | Time to pass an exit lane |
+| `patienceMin` / `patienceMax` | 480 / 600 | 8–10 minutes of patience |
+| `dwellMean` / `dwellSd` / `dwellMin` | 9000 / 3600 / 900 | Normal dwell time, truncated |
 
 ## Scope
 
