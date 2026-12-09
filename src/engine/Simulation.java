@@ -48,7 +48,7 @@ public class Simulation {
     private Random entryGateRng; // used by the entry gate strategy
     private Random exitGateRng; // exit gate strategy
     
-    public Simulation(List<Gate> gates, List<ParkingZone> zones, Random rng, long seed, SimulationConfig config, StatisticsCollector stats) {
+    public Simulation(List<Gate> gates, List<ParkingZone> zones, SimulationConfig config, StatisticsCollector stats) {
         this.clock = 0.0;
         this.events = new PriorityQueue<>();
         this.gates = gates;

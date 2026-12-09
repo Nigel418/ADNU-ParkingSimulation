@@ -89,7 +89,7 @@ public class SimulationConfig {
         return scenario;
     }
 
-    public void setScneario(String scenario) {
+    public void setScenario(String scenario) {
         this.scenario = scenario;
     }
 
