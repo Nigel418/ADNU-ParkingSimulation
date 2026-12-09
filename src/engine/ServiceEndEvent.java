@@ -28,13 +28,12 @@ public class ServiceEndEvent extends Event{
             ParkingZone selectedZone = zoneStrategy.selectZone(vehicle.getDriver(), vehicle, simulation.getZones());
 
             if (selectedZone != null && selectedZone.hasFreeSlot()) {
-                //found spot with free spot
-                selectedZone.park();
-                vehicle.setParked(true);
-
-                //Schedule Departure after dwell
-                double dwellTime = vehicle.getDwellTime();
-                simulation.schedule(new DepartureEvent(currentTime + dwellTime, vehicle, selectedZone));
+                //found spot with free spot: park through Simulation so occupancy stats are updated
+                if (simulation.parkVehicle(vehicle, selectedZone)) {
+                    stats.recordParkedImmediately(vehicle, currentTime);
+                } else {
+                    simulation.addToWaitingPool(vehicle);
+                }
             } else {
                 simulation.addToWaitingPool(vehicle);
             }
