@@ -17,16 +17,24 @@ public class ShortestQueueStrategy implements EntryGateStrategy {
 
     @Override 
     public Gate chooseGate(Vehicle vehicle) {
-        Gate shortestGate = gates.get(0); // assume gate 1
-        int minQueueSize = shortestGate.getLane(Direction.ENTRY).getQueueSize(); //checking for shortest queue size
+        Gate best = null;
+        int minLoad = Integer.MAX_VALUE; 
 
         for (Gate gate : gates) {
+            if(!gate.canEnter()) {
+                continue;
+            }
             Lane entryLane = gate.getLane(Direction.ENTRY);
-            if(entryLane != null && entryLane.getQueueSize() < minQueueSize) {
-                minQueueSize = entryLane.getQueueSize();
-                shortestGate = gate;
+            // load = waiting vehicles + the one in the booth.
+            // Compared waiting line in idle gate and busy but empty line gate
+            int load = entryLane.getLoad();
+            if (load < minLoad) {
+                if (load < minLoad) {
+                    minLoad = load;
+                    best = gate;
+                }
             }
         }
-        return shortestGate;
+        return best;
     }
 }
