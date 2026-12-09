@@ -2,6 +2,7 @@ package engine;
 
 public abstract class Event implements Comparable<Event> {
     protected double time;
+    private long sequence; //this will be assigned by Simulation.schedule, breaks ties first-scheduled-first-processed
 
     public Event(double time) {
         this.time = time;
@@ -9,7 +10,11 @@ public abstract class Event implements Comparable<Event> {
 
     @Override
     public int compareTo(Event other) {
-        return Double.compare(this.time, other.time);
+        int byTime = Double.compare(this.time, other.time);
+        if (byTime != 0) {
+            return byTime;
+        }
+        return Long.compare(this.sequence, other.sequence);
     }
 
     public abstract void process(Simulation simulation);
