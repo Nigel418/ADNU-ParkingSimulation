@@ -106,7 +106,7 @@ The code is organised into two packages: **model** (the entities) and **engine**
 - JDK 17 or newer
 - No external libraries
 
-## How to build and run
+## How to Build and Run
 
 Run these from the folder that contains `src/`.
 
@@ -173,7 +173,7 @@ Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are 
 | `patienceMin` / `patienceMax` | 480 / 600 | 8–10 minutes of patience |
 | `dwellMean` / `dwellSd` / `dwellMin` | 9000 / 3600 / 900 | Normal dwell time, truncated |
 
-### Key metrics
+### Key Data Points
 
 - **Entry wait** (average and max) per gate, plus lane **utilization** and **queue length** (time-averaged).
 - **Overflow Outside**: cars that gave up waiting for a slot, and the overflow rate as a share of car arrivals.
