@@ -118,6 +118,13 @@ javac -d out $(find src -name "*.java")
 java -cp out Main
 ```
 
+**Windows PowerShell**
+
+```powershell
+javac -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp out Main
+```
+
 ## Expected Output
 | File | Contents |
 |---|---|
