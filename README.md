@@ -134,6 +134,23 @@ java -cp out Main
 
 ## Configuration
 
+Parameters live in `SimulationConfig.java` (`loadDefaultParameters`). Times are in seconds. They can also be overridden from a `key=value` file with `config.load("file.txt")`.
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `arrivalRatePerHour` | 180 | Poisson arrival rate |
+| `peakWindowDuration` | 3600 | Length of the rush window |
+| `motorcycleShare` | 0.6667 | 2 motorcycles per car |
+| `studentShare` / `facultyShare` | 0.60 / 0.30 | Guests are the remaining 10% |
+| `gate1Share` | 0.75 | Weighted entry split |
+| `carInspectionTime` / `motorcycleInspectionTime` | 30 / 20 | Mean inspection time |
+| `inspectionSpread` | 0.25 | Inspection = mean × Uniform(0.75, 1.25) |
+| `exitServiceTime` | 5 | Time to pass an exit lane |
+| `patienceMin` / `patienceMax` | 480 / 600 | 8–10 minutes of patience |
+| `dwellMean` / `dwellSd` / `dwellMin` | 9000 / 3600 / 900 | Normal dwell time, truncated |
+
+## Campus Layout
+
 ## Scope
 
 **In scope:** morning rush with a non-empty start, three gates, zone restrictions by driver type, patience and overflow, gate-selection strategies, parking availability and gate congestion analysis.
