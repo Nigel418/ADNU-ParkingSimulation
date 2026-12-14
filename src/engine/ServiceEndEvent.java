@@ -3,7 +3,6 @@ import model.Vehicle;
 import model.Direction;
 import model.Lane; // handling lane queueing and inspection time
 import model.ParkingZone;
-import engine.strategy.StandardZoneSelectionStrategy;
 import engine.strategy.ZoneSelectionStrategy;
 
 public class ServiceEndEvent extends Event{
@@ -24,7 +23,7 @@ public class ServiceEndEvent extends Event{
         //Handles entry and exit
         if(lane.getDirection() == Direction.ENTRY) {
             //zone selection strategy
-            ZoneSelectionStrategy zoneStrategy = new StandardZoneSelectionStrategy();
+            ZoneSelectionStrategy zoneStrategy = simulation.getZoneSelectionStrategy();
             ParkingZone selectedZone = zoneStrategy.selectZone(vehicle.getDriver(), vehicle, simulation.getZones());
 
             if (selectedZone != null && selectedZone.hasFreeSlot()) {

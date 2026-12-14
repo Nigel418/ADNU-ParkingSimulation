@@ -3,7 +3,7 @@ package model;
 public abstract class Vehicle {
     protected int id;
     protected double arrivalTime;
-    public Driver driver;
+    protected Driver driver;
     protected boolean parked;
     protected double dwellTime;
 
